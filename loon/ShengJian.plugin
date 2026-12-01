@@ -1,0 +1,10 @@
+#!name=声荐小助手
+#!desc=声荐小助手 免广告 / 畅听 / 鲜花解锁
+#!author=7452323
+#!homepage=https://github.com/7452323/QuantumultX
+
+[Script]
+http-response ^https?:\/\/xcx\.myinyun\.com:4438\/napi\/wx\/getUserDetail script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/script/ShengJian.js, requires-body=true, timeout=60, tag=ShengJian
+
+[MITM]
+hostname = xcx.myinyun.com
