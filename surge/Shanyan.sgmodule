@@ -1,0 +1,8 @@
+#!name=赏颜壁纸 原图解禁
+#!desc=把小程序下发的 900px 处理图还原成存储桶原图（会员弹窗是前端判断，代理改不了，但原图是公开的）
+
+[Script]
+Shanyan = type=http-request, pattern=^https?:\/\/636c-cloud1-.*\.tcb\.qcloud\.la\/, script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/script/Shanyan.js, timeout=30, max-size=-1
+
+[MITM]
+hostname = %APPEND% 636c-cloud1-d1grjfffqdd98b96c-1521917294.tcb.qcloud.la
