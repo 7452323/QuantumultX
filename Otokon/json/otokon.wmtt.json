@@ -1,0 +1,11 @@
+{
+  "id": "otokon.wmtt",
+  "name": "污漫天堂",
+  "version": 1,
+  "downloadURL": "https://raw.githubusercontent.com/7452323/QuantumultX/main/Otokon/aix/otokon.wmtt.aix",
+  "languages": [
+    "zh"
+  ],
+  "contentRating": 2,
+  "baseURL": "https://wmtt5.com"
+}

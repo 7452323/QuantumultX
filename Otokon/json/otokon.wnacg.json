@@ -1,0 +1,11 @@
+{
+  "id": "otokon.wnacg",
+  "name": "绅士漫画",
+  "version": 6,
+  "downloadURL": "https://raw.githubusercontent.com/7452323/QuantumultX/main/Otokon/aix/otokon.wnacg.aix",
+  "languages": [
+    "zh"
+  ],
+  "contentRating": 2,
+  "baseURL": "https://www.wn001.cfd"
+}

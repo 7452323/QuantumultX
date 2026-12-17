@@ -1,0 +1,11 @@
+{
+  "id": "otokon.jmcomic",
+  "name": "禁漫天堂",
+  "version": 4,
+  "downloadURL": "https://raw.githubusercontent.com/7452323/QuantumultX/main/Otokon/aix/otokon.jmcomic.aix",
+  "languages": [
+    "zh"
+  ],
+  "contentRating": 2,
+  "baseURL": "https://18comic.vip"
+}

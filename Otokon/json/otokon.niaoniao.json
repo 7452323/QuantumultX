@@ -1,0 +1,11 @@
+{
+  "id": "otokon.niaoniao",
+  "name": "鸟鸟韩漫",
+  "version": 1,
+  "downloadURL": "https://raw.githubusercontent.com/7452323/QuantumultX/main/Otokon/aix/otokon.niaoniao.aix",
+  "languages": [
+    "zh"
+  ],
+  "contentRating": 2,
+  "baseURL": "https://nnhanman5.com"
+}
