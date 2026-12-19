@@ -56,6 +56,17 @@
       ],
       "contentRating": 2,
       "baseURL": "https://nnhanman5.com"
+    },
+    {
+      "id": "otokon.sky188",
+      "name": "禁漫天空",
+      "version": 1,
+      "downloadURL": "https://raw.githubusercontent.com/7452323/QuantumultX/main/Otokon/aix/otokon.sky188.aix",
+      "languages": [
+        "zh"
+      ],
+      "contentRating": 2,
+      "baseURL": "https://188sky.com"
     }
   ]
 }
