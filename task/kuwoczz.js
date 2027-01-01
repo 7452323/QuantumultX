@@ -8,7 +8,7 @@ Cookie 变量名：kuwo_data
 ^https?:\/\/integralapi\.kuwo\.cn\/api\/v1\/online\/sign\/v1\/music\/userBase url script-request-header https://raw.githubusercontent.com/7452323/QuantumultX/main/task/kuwoczz.js
 
 [task_local]
-30 8-16/2 * * * https://raw.githubusercontent.com/7452323/QuantumultX/main/task/kuwoczz.js, tag=酷我音乐(每日任务), enabled=true
+15 7 * * * https://raw.githubusercontent.com/7452323/QuantumultX/main/task/kuwoczz.js, tag=酷我音乐(每日任务), enabled=true
 
 [MITM]
 hostname = integralapi.kuwo.cn
@@ -155,7 +155,7 @@ function handleCookie() {
     }
     await rwait(1000, 3000);
 
-    // 3. 创意视频 — 分次执行（cron 跑 5 次，每次 1 个视频）
+    // 3. 创意视频 — 一次跑完剩余全部（cron 每天 1 次）
     if (true) {
       const t = st('advert');
       const total = 5;
@@ -171,19 +171,18 @@ function handleCookie() {
         res[`视频 ${done}/${total}`] = '✓';
         $.log(`视频: ✅ 已完成 ${done}/${total}`);
       } else {
-        // 执行 1 个视频
-        await doListen(uid, sid, 'videoadver', 58);
-        done++;
-        $.setdata(String(done), progKey);
-        $.log(`视频: ✅ 第 ${done}/${total} 次`);
-
-        if (done >= total) {
-          // 满 5 次领奖
-          const advOk = await finishTask(uid, sid, 'advert', 10);
-          res[`视频 ${done}/${total}`] = advOk ? '✓' : '✗';
-        } else {
-          res[`视频 ${done}/${total}`] = '✓';
+        // 一次跑完剩余视频（已跑的次数从持久化进度续上）
+        while (done < total) {
+          await doListen(uid, sid, 'videoadver', 58);
+          done++;
+          $.setdata(String(done), progKey);
+          $.log(`视频: ✅ 第 ${done}/${total} 次`);
+          if (done < total) await rwait(3000, 6000);
         }
+        // 满 5 次领奖
+        await rwait(1000, 2000);
+        const advOk = await finishTask(uid, sid, 'advert', 10);
+        res[`视频 ${done}/${total}`] = advOk ? '✓' : '✗';
       }
       logTime.push(ts());
     }
