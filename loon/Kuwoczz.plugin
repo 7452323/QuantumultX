@@ -1,0 +1,10 @@
+#!name=酷我音乐每日任务
+#!desc=签到 + 评论 + 创意视频一次跑完；先打开酷我音乐触发 Cookie 采集（变量 kuwo_data，多账号 & 分隔），每天 7:15 自动运行
+#!author=7452323
+
+[Script]
+cron "15 7 * * *" script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/task/kuwoczz.js, timeout=300, tag=酷我音乐
+http-request ^https?:\/\/integralapi\.kuwo\.cn\/api\/v1\/online\/sign\/v1\/music\/userBase script-path=https://raw.githubusercontent.com/7452323/QuantumultX/main/task/kuwoczz.js, tag=酷我Cookie
+
+[MITM]
+hostname = integralapi.kuwo.cn
